@@ -3,7 +3,11 @@ const path = require('path');
 
 const ROOT_DIR = __dirname;
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
-const SITE_ORIGIN = (process.env.SITE_URL || 'https://prasath0405.github.io/Portfolio').replace(/\/+$/, '');
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+const defaultOrigin = vercelHost
+  ? `https://${vercelHost}`
+  : 'https://prasath0405.github.io/Portfolio';
+const SITE_ORIGIN = (process.env.SITE_URL || defaultOrigin).replace(/\/+$/, '');
 
 const HTML_FILES = [
   'index.html',

@@ -784,7 +784,7 @@
         const originalText = submitBtnText ? submitBtnText.textContent : "Send Message";
         if (submitBtnText) submitBtnText.textContent = "Sending message...";
 
-        const isStaticHost = location.hostname.endsWith("github.io") || location.protocol === "file:";
+        const isStaticHost = location.hostname.endsWith("github.io") || location.hostname.endsWith("vercel.app") || location.protocol === "file:";
         const openMailtoFallback = () => {
           const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} - ${name}`);
           const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone / WhatsApp: ${phone || "N/A"}\nSubject: ${subject}\n\nMessage:\n${message}`);
