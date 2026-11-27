@@ -1,0 +1,5 @@
+# Full Stack Developer & MERN Stack Developer Portfolio
+User-agent: *
+Allow: /
+
+Sitemap: http://localhost:3000/sitemap.xml

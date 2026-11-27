@@ -1,0 +1,15 @@
+{
+  "name": "fullstack-mern-developer-portfolio",
+  "version": "1.0.0",
+  "description": "Full Stack Developer & MERN Stack Developer Portfolio - 3 Years Professional Experience",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "build": "node build_portfolio.js"
+  },
+  "author": "Full Stack Developer",
+  "license": "ISC",
+  "dependencies": {
+    "nodemailer": "^10.6.0"
+  }
+}
