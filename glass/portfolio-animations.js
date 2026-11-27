@@ -170,9 +170,9 @@
 
     // Load GSAP, ScrollTrigger, Lenis from local glass/vendor
     try {
-      if (!window.gsap) await loadScript("/glass/vendor/gsap.min.js");
-      if (!window.ScrollTrigger) await loadScript("/glass/vendor/ScrollTrigger.min.js");
-      if (!window.Lenis) await loadScript("/glass/vendor/lenis.min.js");
+      if (!window.gsap) await loadScript("./glass/vendor/gsap.min.js");
+      if (!window.ScrollTrigger) await loadScript("./glass/vendor/ScrollTrigger.min.js");
+      if (!window.Lenis) await loadScript("./glass/vendor/lenis.min.js");
     } catch (e) {
       console.warn("Could not load vendor animations:", e.message);
     }
@@ -784,6 +784,28 @@
         const originalText = submitBtnText ? submitBtnText.textContent : "Send Message";
         if (submitBtnText) submitBtnText.textContent = "Sending message...";
 
+        const isStaticHost = location.hostname.endsWith("github.io") || location.protocol === "file:";
+        const openMailtoFallback = () => {
+          const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} - ${name}`);
+          const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone / WhatsApp: ${phone || "N/A"}\nSubject: ${subject}\n\nMessage:\n${message}`);
+          const mailtoUrl = `mailto:hariprasathkandhasamy99@gmail.com?subject=${mailSubject}&body=${mailBody}`;
+          if (statusBox) {
+            statusBox.style.display = "block";
+            statusBox.style.background = "rgba(99, 102, 241, 0.16)";
+            statusBox.style.border = "1px solid rgba(99, 102, 241, 0.35)";
+            statusBox.style.color = "#c7d2fe";
+            statusBox.innerHTML = `Opening your email app to send to <strong>hariprasathkandhasamy99@gmail.com</strong>. <a href="${mailtoUrl}" style="color:#fff;text-decoration:underline;">Click here if it didn't open</a> or chat on <a href="https://wa.me/918056564031" target="_blank" rel="noreferrer" style="color:#86efac;text-decoration:underline;">WhatsApp</a>.`;
+          }
+          window.location.href = mailtoUrl;
+        };
+
+        if (isStaticHost) {
+          openMailtoFallback();
+          if (submitBtn) submitBtn.disabled = false;
+          if (submitBtnText) submitBtnText.textContent = originalText;
+          return;
+        }
+
         if (statusBox) {
           statusBox.style.display = "block";
           statusBox.style.background = "rgba(255, 255, 255, 0.08)";
@@ -798,6 +820,10 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ name, email, phone, subject, message })
           });
+          if (!res.ok && (res.status === 404 || res.status === 405)) {
+            openMailtoFallback();
+            return;
+          }
           const result = await res.json();
 
           if (result.success) {
@@ -813,13 +839,7 @@
             throw new Error(result.message || "Failed to deliver message.");
           }
         } catch (err) {
-          if (statusBox) {
-            statusBox.style.display = "block";
-            statusBox.style.background = "rgba(239, 68, 68, 0.15)";
-            statusBox.style.border = "1px solid rgba(239, 68, 68, 0.35)";
-            statusBox.style.color = "#fca5a5";
-            statusBox.innerHTML = `Message delivery issue: ${err.message}. You can reach Hariprasath on <a href="https://wa.me/918056564031" target="_blank" style="color:#fff;text-decoration:underline;">WhatsApp</a> directly.`;
-          }
+          openMailtoFallback();
         } finally {
           if (submitBtn) submitBtn.disabled = false;
           if (submitBtnText) submitBtnText.textContent = originalText;
