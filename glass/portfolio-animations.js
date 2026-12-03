@@ -259,7 +259,18 @@
       }
     }
 
-    if (!window.gsap || !window.ScrollTrigger) return;
+    initCoreInteractions();
+
+    if (!window.gsap || !window.ScrollTrigger) {
+      $$(".fade-up").forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+      $$(".reveal-lines .line-in").forEach((el) => {
+        el.style.transform = "none";
+      });
+      return;
+    }
 
     const { gsap, ScrollTrigger, Lenis } = window;
     gsap.registerPlugin(ScrollTrigger);
@@ -281,7 +292,7 @@
 
     // 3. Smooth Anchor Links Navigation
     document.addEventListener("click", (e) => {
-      const link = e.target?.closest?.('a[href^="#"]');
+      const link = e.target?.closest?.('a[href^="#"]:not([data-client-target])');
       if (!link) return;
       const href = link.getAttribute("href") || "";
       const target = href === "#top" || href === "#" ? 0 : document.querySelector(href);
@@ -434,12 +445,18 @@
     });
 
     // 9. Marquee Track Velocity Scroll Acceleration
-    const marqueeRows = $$(".marquee-row").map((row) => ({
-      el: row.querySelector(".marquee-track"),
-      dir: Number(row.dataset.dir) || 1,
-      x: 0,
-      w: 0
-    }));
+    const marqueeRows = $$(".marquee-row").map((row) => {
+      const item = {
+        el: row.querySelector(".marquee-track"),
+        dir: Number(row.dataset.dir) || 1,
+        x: 0,
+        w: 0,
+        paused: false
+      };
+      row.addEventListener("pointerenter", () => { item.paused = true; });
+      row.addEventListener("pointerleave", () => { item.paused = false; });
+      return item;
+    });
 
     if (marqueeRows.length) {
       const updateDimensions = () => {
@@ -462,7 +479,7 @@
         const speed = (delta / 1000) * (38 + 9 * targetVelocity);
 
         marqueeRows.forEach((item) => {
-          if (item.w) {
+          if (item.w && !item.paused) {
             item.x -= item.dir * speed;
             if (item.dir > 0 && item.x <= -item.w) item.x += item.w;
             if (item.dir < 0 && item.x >= 0) item.x -= item.w;
@@ -577,16 +594,17 @@
           e.preventDefault();
           const track = getActiveTrack();
           if (!track) return;
-          const step = (track.querySelector(".rail-card, .ab-tl-item")?.offsetWidth || 340) + 24;
+          const step = (track.querySelector(".rail-card, .ab-tl-item, .client-slide-card")?.offsetWidth || 320) + 18;
           track.scrollBy({ left: step * Number(btn.dataset.rail), behavior: "smooth" });
         });
       });
 
       wrap.querySelectorAll("[data-rail-track]").forEach((track) => {
-        let isDown = false, startX = 0, scrollLeft = 0;
+        let isDown = false, isDragged = false, startX = 0, scrollLeft = 0;
         track.addEventListener("pointerdown", (e) => {
-          if (e.pointerType === "mouse") {
+          if (e.pointerType === "mouse" && e.button === 0) {
             isDown = true;
+            isDragged = false;
             startX = e.clientX;
             scrollLeft = track.scrollLeft;
           }
@@ -594,9 +612,21 @@
         window.addEventListener("pointermove", (e) => {
           if (!isDown) return;
           const diff = e.clientX - startX;
-          track.scrollLeft = scrollLeft - diff;
+          if (!isDragged && Math.abs(diff) > 6) {
+            isDragged = true;
+            track.classList.add("dragging");
+          }
+          if (isDragged) {
+            track.scrollLeft = scrollLeft - diff;
+          }
         });
-        window.addEventListener("pointerup", () => { isDown = false; });
+        window.addEventListener("pointerup", () => {
+          if (!isDown) return;
+          isDown = false;
+          if (isDragged) {
+            setTimeout(() => track.classList.remove("dragging"), 50);
+          }
+        });
       });
     });
 
@@ -710,6 +740,13 @@
       }
     }
 
+    // 16-18 are initialized in initCoreInteractions() so they always work even if GSAP fails.
+    // Refresh ScrollTrigger after fonts and layout settle
+    window.addEventListener("load", () => ScrollTrigger.refresh());
+    document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  }
+
+  function initCoreInteractions() {
     // 16. Live Chat & WhatsApp Floating Dock
     const docks = document.querySelectorAll(".dock");
     docks.forEach(dock => {
@@ -784,7 +821,7 @@
         const originalText = submitBtnText ? submitBtnText.textContent : "Send Message";
         if (submitBtnText) submitBtnText.textContent = "Sending message...";
 
-        const isStaticHost = location.hostname.endsWith("github.io") || location.hostname.endsWith("vercel.app") || location.protocol === "file:";
+        const isPureStaticHost = location.hostname.endsWith("github.io") || location.protocol === "file:";
         const openMailtoFallback = () => {
           const mailSubject = encodeURIComponent(`[Portfolio Inquiry] ${subject} - ${name}`);
           const mailBody = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone / WhatsApp: ${phone || "N/A"}\nSubject: ${subject}\n\nMessage:\n${message}`);
@@ -799,7 +836,7 @@
           window.location.href = mailtoUrl;
         };
 
-        if (isStaticHost) {
+        if (isPureStaticHost) {
           openMailtoFallback();
           if (submitBtn) submitBtn.disabled = false;
           if (submitBtnText) submitBtnText.textContent = originalText;
@@ -811,7 +848,7 @@
           statusBox.style.background = "rgba(255, 255, 255, 0.08)";
           statusBox.style.border = "1px solid rgba(255, 255, 255, 0.15)";
           statusBox.style.color = "#d4d4d8";
-          statusBox.textContent = "Delivering message to Hariprasath via Gmail SMTP...";
+          statusBox.textContent = "Sending your message to Hariprasath...";
         }
 
         try {
@@ -862,10 +899,6 @@
     }
     updateStudioFooterClock();
     setInterval(updateStudioFooterClock, 1000);
-
-    // Refresh ScrollTrigger after fonts and layout settle
-    window.addEventListener("load", () => ScrollTrigger.refresh());
-    document.fonts?.ready.then(() => ScrollTrigger.refresh());
   }
 
   // Initialize on DOM ready

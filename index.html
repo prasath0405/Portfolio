@@ -306,8 +306,192 @@
 
     .client-directory-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
       gap: 1rem;
+    }
+
+    /* 34 Live Businesses Marquee Link Styling */
+    .trusted {
+      position: relative;
+      z-index: 3;
+    }
+    .marquee-track a.name {
+      position: relative;
+      z-index: 2;
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22em;
+      color: rgba(245, 245, 247, 0.45);
+      text-decoration: none;
+      transition: color 0.25s ease, text-shadow 0.25s ease;
+    }
+    .marquee-track a.name::after {
+      content: "\2197";
+      font-size: 0.38em;
+      opacity: 0.45;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .marquee-track a.name:hover,
+    .marquee-track a.name:focus-visible {
+      color: #ffffff;
+      text-shadow: 0 0 24px rgba(255, 255, 255, 0.32);
+    }
+    .marquee-track a.name:hover::after,
+    .marquee-track a.name:focus-visible::after {
+      opacity: 1;
+      transform: translate(2px, -2px);
+    }
+
+    /* 34 Live Client Websites Horizontal Slider */
+    .client-slider-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .client-slider-hint {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #a1a1aa;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .client-slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-left: auto;
+    }
+    .client-slider-controls .round {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+    .client-slider-controls .round:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.35);
+      transform: translateY(-1px);
+    }
+    .client-slider-controls .round svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .client-slider-track {
+      display: flex;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      overscroll-behavior-x: contain;
+      cursor: grab;
+      padding: 4px 2px 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .client-slider-track::-webkit-scrollbar {
+      display: none;
+    }
+    .client-slider-track.dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+    .client-slider-track.dragging a {
+      pointer-events: none;
+    }
+    .client-slide-card {
+      flex: 0 0 clamp(256px, 27vw, 315px);
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 1rem;
+      min-height: 152px;
+      padding: 1.2rem 1.25rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 16px 36px -18px rgba(0, 0, 0, 0.75);
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.25s var(--ease), background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+    .client-slide-card:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.035) 100%);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 22px 44px -16px rgba(0, 0, 0, 0.85);
+    }
+    .client-slide-card.is-highlighted {
+      transform: translateY(-4px);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
+      border-color: rgba(255, 255, 255, 0.65);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.22), 0 24px 50px -15px rgba(0, 0, 0, 0.9);
+    }
+    .client-slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .client-slide-body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      min-width: 0;
+    }
+    .client-slide-body .client-card-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .client-slide-url {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      color: #a1a1aa;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .client-slide-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #d4d4d8;
+    }
+    .client-slide-card:hover .client-slide-foot {
+      color: #fff;
+    }
+    @media (max-width: 760px) {
+      .client-directory-section {
+        padding: 1.5rem 1.15rem;
+        margin-top: 4rem;
+      }
+      .client-slide-card {
+        flex: 0 0 76vw;
+      }
     }
 
     .client-card-link {
@@ -385,7 +569,7 @@
     /* Skills Grid */
     .skills-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 1.5rem;
       margin-top: 3rem;
     }
@@ -496,7 +680,7 @@
     /* Education & Certs */
     .edu-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
       gap: 1.75rem;
       margin-top: 3rem;
     }
@@ -645,8 +829,8 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #6366f1;
-      box-shadow: 0 0 8px rgba(99, 102, 241, 0.85);
+      background: #ffffff;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
       display: inline-block;
       font-style: normal;
     }
@@ -807,9 +991,9 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #6366f1;
+      background: #ffffff;
       display: inline-block;
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.95), 0 0 18px rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.5);
     }
     .form-action-row {
       display: flex;
@@ -887,9 +1071,9 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #6366f1;
+      background: #ffffff;
       display: inline-block;
-      box-shadow: 0 0 10px rgba(99, 102, 241, 0.95), 0 0 18px rgba(99, 102, 241, 0.5);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.5);
     }
 
     .footer-directory-grid {
@@ -997,9 +1181,9 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #6366f1;
+      background: #ffffff;
       display: inline-block;
-      box-shadow: 0 0 8px #6366f1;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
     }
     .live-clock {
       font-family: ui-monospace, SFMono-Regular, monospace;
@@ -1079,8 +1263,12 @@
       .nav-links a { padding: 5px 7px !important; font-size: 12.2px !important; }
       .btn.btn-sm { padding: 8px 14px !important; font-size: 12.5px !important; }
     }
-    @media (max-width: 1020px) {
-      .nav-links a { padding: 5px 6px !important; font-size: 11.5px !important; }
+    @media (max-width: 1100px) {
+      .nav-links { display: none !important; }
+      .nav-burger { display: block !important; }
+    }
+    @media (max-width: 560px) {
+      .nav-side .btn.btn-sm { display: none !important; }
     }
   </style>
   <link rel="stylesheet" href="./studio-footer.css" />
@@ -1112,16 +1300,16 @@
           <span>HARIPRASATH<span class="brand-logo-dot">.</span>DEV</span>
         </a>
         <nav class="nav-links" aria-label="Main Navigation">
-          <a href="./index.html#top" class="active" style="color:#fff;">Overview</a>
-          <a href="./about.html" >About</a>
-          <a href="./how-we-work.html">How I Work</a>
-          <a href="./work.html">Work</a>
-          <a href="./index.html#resume">Experience</a>
-          <a href="./index.html#skills">Skills</a>
-          <a href="./contact.html">Contact</a>
+          <a href="#top" class="active">Overview</a>
+          <a href="#intro">About</a>
+          <a href="#resume">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#all-client-work">34 Live Sites</a>
+          <a href="#contact">Contact</a>
         </nav>
         <div class="nav-side">
-          <a class="btn btn-solid btn-sm" data-liquid="btn" href="./contact.html"><span>Schedule Interview</span></a>
+          <a class="btn btn-solid btn-sm" data-liquid="btn" href="#contact"><span>Schedule Interview</span></a>
           <button class="nav-burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="sheet">
             <span></span>
             <span></span>
@@ -1135,12 +1323,11 @@
   <div class="sheet" id="sheet" aria-hidden="true">
     <div class="sheet-inner glass">
       <a href="#top" class="sheet-link">Overview</a>
-      <a href="./about.html" class="sheet-link">About Developer</a>
-      <a href="./how-we-work.html" class="sheet-link">How I Work</a>
-      <a href="./work.html" class="sheet-link">Work &amp; Industries (34 Sites)</a>
-      <a href="./work.html#sectors" class="sheet-link">Industry Verticals</a>
+      <a href="#intro" class="sheet-link">About &amp; Architecture</a>
       <a href="#resume" class="sheet-link">Experience (3 Yrs)</a>
       <a href="#skills" class="sheet-link">Skills &amp; Toolkit</a>
+      <a href="#projects" class="sheet-link">Featured Projects</a>
+      <a href="#all-client-work" class="sheet-link">34 Live Client Slider</a>
       <a href="#education" class="sheet-link">Education &amp; Certs</a>
       <a href="#contact" class="sheet-link">Contact &amp; Interview</a>
       <div class="sheet-quiet">
@@ -1160,9 +1347,9 @@
       </div>
 
       <div class="hero-inner" data-hero-inner="">
-        <span class="chip glass" data-liquid="chip">
+        <!-- <span class="chip glass" data-liquid="chip">
           <i class="dot"></i>HARIPRASATH B K · FULL STACK &amp; MERN DEVELOPER · 3 YEARS EXP
-        </span>
+        </span> -->
         
         <h1 class="hero-title">
           <span class="line"><span class="line-in">Building Scalable Apps.</span></span>
@@ -1222,88 +1409,88 @@
 
     <!-- 34 Client Live Marquee Strip with Dynamic Velocity -->
     <section class="trusted" id="trusted">
-      <p class="trusted-label fade-up">Commercial Builds Delivered for <span class="chrome">34 Live Businesses</span></p>
+      <p class="trusted-label fade-up">Commercial Builds Delivered for <a href="#all-client-work" class="chrome">34 Live Businesses</a></p>
       <div class="marquee" data-marquee="">
         <div class="marquee-row" data-dir="1">
           <div class="marquee-track">
-            <span class="name">Aristocratic Elevators</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Ajandhaa Foods</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Anneo Biotech</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Dosil</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Edge Studios</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Kadal Kitchen</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Sri Chemicals</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Ganesh Ceramic</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Marine Trans</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Harsha Eastern</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">SA Marine</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Salz &amp; Halz</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Hireona India</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Image Icon</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">iTech Steri</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">StrainSyn</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Power Express</span><i class="sep" aria-hidden="true"></i>
+            <a href="#client-01" data-client-target="client-01" class="name">Aristocratic Elevators</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-02" data-client-target="client-02" class="name">Ajandhaa Foods</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-03" data-client-target="client-03" class="name">Anneo Biotech</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-04" data-client-target="client-04" class="name">Dosil</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-05" data-client-target="client-05" class="name">Edge Studios</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-06" data-client-target="client-06" class="name">Kadal Kitchen</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-07" data-client-target="client-07" class="name">Sri Chemicals</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-08" data-client-target="client-08" class="name">Ganesh Ceramic</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-09" data-client-target="client-09" class="name">Marine Trans</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-10" data-client-target="client-10" class="name">Harsha Eastern</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-11" data-client-target="client-11" class="name">SA Marine</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-12" data-client-target="client-12" class="name">Salz &amp; Halz</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-13" data-client-target="client-13" class="name">Hireona India</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-14" data-client-target="client-14" class="name">Image Icon</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-15" data-client-target="client-15" class="name">iTech Steri</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-16" data-client-target="client-16" class="name">StrainSyn</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-17" data-client-target="client-17" class="name">Power Express</a><i class="sep" aria-hidden="true"></i>
             <!-- Duplicate for seamless scroll -->
             <span class="dup" aria-hidden="true">
-              <span class="name">Aristocratic Elevators</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Ajandhaa Foods</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Anneo Biotech</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Dosil</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Edge Studios</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Kadal Kitchen</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Sri Chemicals</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Ganesh Ceramic</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Marine Trans</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Harsha Eastern</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">SA Marine</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Salz &amp; Halz</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Hireona India</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Image Icon</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">iTech Steri</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">StrainSyn</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Power Express</span><i class="sep" aria-hidden="true"></i>
+              <a href="#client-01" data-client-target="client-01" tabindex="-1" class="name">Aristocratic Elevators</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-02" data-client-target="client-02" tabindex="-1" class="name">Ajandhaa Foods</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-03" data-client-target="client-03" tabindex="-1" class="name">Anneo Biotech</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-04" data-client-target="client-04" tabindex="-1" class="name">Dosil</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-05" data-client-target="client-05" tabindex="-1" class="name">Edge Studios</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-06" data-client-target="client-06" tabindex="-1" class="name">Kadal Kitchen</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-07" data-client-target="client-07" tabindex="-1" class="name">Sri Chemicals</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-08" data-client-target="client-08" tabindex="-1" class="name">Ganesh Ceramic</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-09" data-client-target="client-09" tabindex="-1" class="name">Marine Trans</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-10" data-client-target="client-10" tabindex="-1" class="name">Harsha Eastern</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-11" data-client-target="client-11" tabindex="-1" class="name">SA Marine</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-12" data-client-target="client-12" tabindex="-1" class="name">Salz &amp; Halz</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-13" data-client-target="client-13" tabindex="-1" class="name">Hireona India</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-14" data-client-target="client-14" tabindex="-1" class="name">Image Icon</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-15" data-client-target="client-15" tabindex="-1" class="name">iTech Steri</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-16" data-client-target="client-16" tabindex="-1" class="name">StrainSyn</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-17" data-client-target="client-17" tabindex="-1" class="name">Power Express</a><i class="sep" aria-hidden="true"></i>
             </span>
           </div>
         </div>
 
         <div class="marquee-row" data-dir="-1">
           <div class="marquee-track">
-            <span class="name">QuickBasket</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Rexcellynk</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">RKVSS</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">RKG Ghee</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Senthil Hospital</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">SmartXoft</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">SVAIR System</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Vimmies</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Nadia Pharmacy</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">MyTopTouch</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Global Forms Engineering</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Al Mahaliyah</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">M2 Thirumanamalai</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Sublime Structures</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Thamaya</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Bharatmart</span><i class="sep" aria-hidden="true"></i>
-            <span class="name">Lajix</span><i class="sep" aria-hidden="true"></i>
+            <a href="#client-18" data-client-target="client-18" class="name">QuickBasket</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-19" data-client-target="client-19" class="name">Rexcellynk</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-20" data-client-target="client-20" class="name">RKVSS</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-21" data-client-target="client-21" class="name">RKG Ghee</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-22" data-client-target="client-22" class="name">Senthil Hospital</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-23" data-client-target="client-23" class="name">SmartXoft</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-24" data-client-target="client-24" class="name">SVAIR System</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-25" data-client-target="client-25" class="name">Vimmies</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-26" data-client-target="client-26" class="name">Nadia Pharmacy</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-27" data-client-target="client-27" class="name">MyTopTouch</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-28" data-client-target="client-28" class="name">Global Forms Engineering</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-29" data-client-target="client-29" class="name">Al Mahaliyah</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-30" data-client-target="client-30" class="name">M2 Thirumanamalai</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-31" data-client-target="client-31" class="name">Sublime Structures</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-32" data-client-target="client-32" class="name">Thamaya</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-33" data-client-target="client-33" class="name">Bharatmart</a><i class="sep" aria-hidden="true"></i>
+            <a href="#client-34" data-client-target="client-34" class="name">Newwin</a><i class="sep" aria-hidden="true"></i>
             <!-- Duplicate for seamless scroll -->
             <span class="dup" aria-hidden="true">
-              <span class="name">QuickBasket</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Rexcellynk</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">RKVSS</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">RKG Ghee</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Senthil Hospital</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">SmartXoft</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">SVAIR System</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Vimmies</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Nadia Pharmacy</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">MyTopTouch</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Global Forms Engineering</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Al Mahaliyah</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">M2 Thirumanamalai</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Sublime Structures</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Thamaya</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Bharatmart</span><i class="sep" aria-hidden="true"></i>
-              <span class="name">Lajix</span><i class="sep" aria-hidden="true"></i>
+              <a href="#client-18" data-client-target="client-18" tabindex="-1" class="name">QuickBasket</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-19" data-client-target="client-19" tabindex="-1" class="name">Rexcellynk</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-20" data-client-target="client-20" tabindex="-1" class="name">RKVSS</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-21" data-client-target="client-21" tabindex="-1" class="name">RKG Ghee</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-22" data-client-target="client-22" tabindex="-1" class="name">Senthil Hospital</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-23" data-client-target="client-23" tabindex="-1" class="name">SmartXoft</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-24" data-client-target="client-24" tabindex="-1" class="name">SVAIR System</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-25" data-client-target="client-25" tabindex="-1" class="name">Vimmies</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-26" data-client-target="client-26" tabindex="-1" class="name">Nadia Pharmacy</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-27" data-client-target="client-27" tabindex="-1" class="name">MyTopTouch</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-28" data-client-target="client-28" tabindex="-1" class="name">Global Forms Engineering</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-29" data-client-target="client-29" tabindex="-1" class="name">Al Mahaliyah</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-30" data-client-target="client-30" tabindex="-1" class="name">M2 Thirumanamalai</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-31" data-client-target="client-31" tabindex="-1" class="name">Sublime Structures</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-32" data-client-target="client-32" tabindex="-1" class="name">Thamaya</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-33" data-client-target="client-33" tabindex="-1" class="name">Bharatmart</a><i class="sep" aria-hidden="true"></i>
+              <a href="#client-34" data-client-target="client-34" tabindex="-1" class="name">Newwin</a><i class="sep" aria-hidden="true"></i>
             </span>
           </div>
         </div>
@@ -1413,8 +1600,8 @@
         <div>
           <span class="eyebrow fade-up">Career Experience</span>
           <h2 class="display reveal-lines">
-            <span class="line"><span class="line-in">Proven Track Record.</span></span>
-            <span class="line"><span class="line-in chrome">3 Years in Production.</span></span>
+            <span class="line"><span class="line-in">3 Years of Real-Time</span></span>
+            <span class="line"><span class="line-in chrome">Production Experience.</span></span>
           </h2>
         </div>
         <a class="see-all fade-up" href="#all-client-work">34 Shipped Sites <span>→</span></a>
@@ -1810,15 +1997,15 @@
       </div>
     </section>
 
-    <!-- 34 Live Verified Client Directory Section (#all-client-work) -->
+    <!-- 34 Live Verified Client Slider Section (#all-client-work) -->
     <section class="wrap">
-      <div class="client-directory-section" id="all-client-work">
+      <div class="client-directory-section" id="all-client-work" data-rail-wrap="">
         <div class="client-directory-header">
           <div>
             <span class="mono-tag">Verified Portfolio</span>
             <h3 class="client-directory-title">34 Live Client Websites &amp; Platforms</h3>
             <p class="client-directory-subtitle">
-              Every live commercial website, platform, and frontend build delivered for 34 businesses across retail, healthcare, industrial, food, and corporate sectors.
+              Swipe, drag, or filter through all 34 live commercial websites, platforms, and frontend builds delivered across retail, healthcare, industrial, food, and corporate sectors.
             </p>
           </div>
           <div>
@@ -1839,387 +2026,501 @@
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
             <button type="button" class="filter-btn active" data-client-filter="all">All (34)</button>
             <button type="button" class="filter-btn" data-client-filter="Client website">Client Websites (30)</button>
-            <button type="button" class="filter-btn" data-client-filter="Frontend">Frontend Builds</button>
-            <button type="button" class="filter-btn" data-client-filter="Delivery app">Delivery Apps</button>
+            <button type="button" class="filter-btn" data-client-filter="Frontend">Frontend Builds (3)</button>
+            <button type="button" class="filter-btn" data-client-filter="Delivery app">Delivery Apps (1)</button>
           </div>
         </div>
 
-        <!-- 34 Live Verified Projects Grid with Direct Clickable Links -->
-        <div class="client-directory-grid" id="clientDirectoryGrid">
-          <!-- Aristocratic Elevators -->
-          <a href="http://aristocraticelevators.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Aristocratic Elevators" data-type="Client website" aria-label="Visit Aristocratic Elevators (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">01</span>
-              <span class="client-card-name">Aristocratic Elevators</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Ajandhaa Foods -->
-          <a href="https://www.ajandhaafoods.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Ajandhaa Foods" data-type="Client website" aria-label="Visit Ajandhaa Foods (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">02</span>
-              <span class="client-card-name">Ajandhaa Foods</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Anneo Biotech -->
-          <a href="https://anneobiotech.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Anneo Biotech" data-type="Client website" aria-label="Visit Anneo Biotech (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">03</span>
-              <span class="client-card-name">Anneo Biotech</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Dosil -->
-          <a href="https://dosil.in" target="_blank" rel="noreferrer" class="client-card-link" data-name="Dosil" data-type="Client website" aria-label="Visit Dosil (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">04</span>
-              <span class="client-card-name">Dosil</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Edge Studios -->
-          <a href="https://edgestudios.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Edge Studios" data-type="Client website" aria-label="Visit Edge Studios (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">05</span>
-              <span class="client-card-name">Edge Studios</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Kadal Kitchen -->
-          <a href="https://kadalkitchen.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Kadal Kitchen" data-type="Frontend" aria-label="Visit Kadal Kitchen (Frontend), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">06</span>
-              <span class="client-card-name">Kadal Kitchen</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Frontend</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Sri Chemicals -->
-          <a href="http://srichemicals.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Sri Chemicals" data-type="Client website" aria-label="Visit Sri Chemicals (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">07</span>
-              <span class="client-card-name">Sri Chemicals</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Ganesh Ceramic -->
-          <a href="https://ganeshceramic.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Ganesh Ceramic" data-type="Client website" aria-label="Visit Ganesh Ceramic (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">08</span>
-              <span class="client-card-name">Ganesh Ceramic</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Marine Trans -->
-          <a href="https://www.marinetrans.net.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Marine Trans" data-type="Client website" aria-label="Visit Marine Trans (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">09</span>
-              <span class="client-card-name">Marine Trans</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Harsha Eastern -->
-          <a href="http://harshaeastern.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Harsha Eastern" data-type="Client website" aria-label="Visit Harsha Eastern (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">10</span>
-              <span class="client-card-name">Harsha Eastern</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- SA Marine -->
-          <a href="http://sammarine.co.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="SA Marine" data-type="Client website" aria-label="Visit SA Marine (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">11</span>
-              <span class="client-card-name">SA Marine</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Salz & Halz -->
-          <a href="https://salzandhalz.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Salz &amp; Halz" data-type="Client website" aria-label="Visit Salz &amp; Halz (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">12</span>
-              <span class="client-card-name">Salz &amp; Halz</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Hireona India -->
-          <a href="https://hireonaindia.com/frontend" target="_blank" rel="noreferrer" class="client-card-link" data-name="Hireona India" data-type="Frontend" aria-label="Visit Hireona India (Frontend), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">13</span>
-              <span class="client-card-name">Hireona India</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Frontend</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Image Icon -->
-          <a href="https://imageicon.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Image Icon" data-type="Client website" aria-label="Visit Image Icon (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">14</span>
-              <span class="client-card-name">Image Icon</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- iTech Steri -->
-          <a href="https://itechsteri.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="iTech Steri" data-type="Client website" aria-label="Visit iTech Steri (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">15</span>
-              <span class="client-card-name">iTech Steri</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- StrainSyn -->
-          <a href="https://strainsyn.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="StrainSyn" data-type="Client website" aria-label="Visit StrainSyn (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">16</span>
-              <span class="client-card-name">StrainSyn</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Power Express -->
-          <a href="https://powerexpress.com.sg/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Power Express" data-type="Client website" aria-label="Visit Power Express (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">17</span>
-              <span class="client-card-name">Power Express</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- QuickBasket -->
-          <a href="https://quickbasket.sitedemo.pro/" target="_blank" rel="noreferrer" class="client-card-link" data-name="QuickBasket" data-type="Delivery app" aria-label="Visit QuickBasket (Delivery app), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">18</span>
-              <span class="client-card-name">QuickBasket</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Delivery app</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Rexcellynk -->
-          <a href="https://www.rexcellynk.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Rexcellynk" data-type="Client website" aria-label="Visit Rexcellynk (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">19</span>
-              <span class="client-card-name">Rexcellynk</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- RKVSS -->
-          <a href="https://rkvss.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="RKVSS" data-type="Client website" aria-label="Visit RKVSS (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">20</span>
-              <span class="client-card-name">RKVSS</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- RKG Ghee -->
-          <a href="https://www.rkgghee.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="RKG Ghee" data-type="Client website" aria-label="Visit RKG Ghee (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">21</span>
-              <span class="client-card-name">RKG Ghee</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Senthil Hospital -->
-          <a href="http://senthilhospital.live/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Senthil Hospital" data-type="Client website" aria-label="Visit Senthil Hospital (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">22</span>
-              <span class="client-card-name">Senthil Hospital</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- SmartXoft -->
-          <a href="http://smartxoft.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="SmartXoft" data-type="Client website" aria-label="Visit SmartXoft (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">23</span>
-              <span class="client-card-name">SmartXoft</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- SVAIR System -->
-          <a href="http://svairsystem.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="SVAIR System" data-type="Client website" aria-label="Visit SVAIR System (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">24</span>
-              <span class="client-card-name">SVAIR System</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Vimmies -->
-          <a href="http://vimmies.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Vimmies" data-type="Client website" aria-label="Visit Vimmies (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">25</span>
-              <span class="client-card-name">Vimmies</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Nadia Pharmacy -->
-          <a href="http://nadiapharmacy.com.my/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Nadia Pharmacy" data-type="Client website" aria-label="Visit Nadia Pharmacy (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">26</span>
-              <span class="client-card-name">Nadia Pharmacy</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- MyTopTouch -->
-          <a href="https://www.mytoptouch.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="MyTopTouch" data-type="Client website" aria-label="Visit MyTopTouch (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">27</span>
-              <span class="client-card-name">MyTopTouch</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Global Forms Engineering -->
-          <a href="http://globalformsengineering.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Global Forms Engineering" data-type="Client website" aria-label="Visit Global Forms Engineering (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">28</span>
-              <span class="client-card-name">Global Forms Engineering</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Al Mahaliyah -->
-          <a href="https://almahaliyah.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Al Mahaliyah" data-type="Client website" aria-label="Visit Al Mahaliyah (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">29</span>
-              <span class="client-card-name">Al Mahaliyah</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- M2 Thirumanamalai -->
-          <a href="http://m2thirumanamalai.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="M2 Thirumanamalai" data-type="Client website" aria-label="Visit M2 Thirumanamalai (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">30</span>
-              <span class="client-card-name">M2 Thirumanamalai</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Sublime Structures -->
-          <a href="https://sublimestructures.com/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Sublime Structures" data-type="Client website" aria-label="Visit Sublime Structures (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">31</span>
-              <span class="client-card-name">Sublime Structures</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Thamaya -->
-          <a href="http://thamaya.in/" target="_blank" rel="noreferrer" class="client-card-link" data-name="Thamaya" data-type="Client website" aria-label="Visit Thamaya (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">32</span>
-              <span class="client-card-name">Thamaya</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Bharatmart -->
-          <a href="https://bharatmart.co.ao/frontend" target="_blank" rel="noreferrer" class="client-card-link" data-name="Bharatmart" data-type="Frontend" aria-label="Visit Bharatmart (Frontend), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">33</span>
-              <span class="client-card-name">Bharatmart</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Frontend</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
-          <!-- Lajix -->
-          <a href="https://lajix.com/newwin" target="_blank" rel="noreferrer" class="client-card-link" data-name="Lajix" data-type="Client website" aria-label="Visit Lajix (Client website), opens in a new tab">
-            <div class="client-card-left">
-              <span class="client-card-index">34</span>
-              <span class="client-card-name">Lajix</span>
-            </div>
-            <div class="client-card-right">
-              <span class="client-card-type">Client website</span>
-              <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
-            </div>
-          </a>
+        <!-- Slider Controls & 34-Site Horizontal Slider Track -->
+        <div class="client-slider-toolbar">
+          <span class="client-slider-hint">Drag or use arrows to browse all 34 live websites</span>
+          <div class="client-slider-controls">
+            <button class="round glass" data-liquid="round" type="button" data-rail="-1" aria-label="Previous client websites">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18L9 12L15 6"></path></svg>
+            </button>
+            <button class="round glass" data-liquid="round" type="button" data-rail="1" aria-label="Next client websites">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L15 12L9 18"></path></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="client-slider-track" id="clientDirectoryGrid" data-rail-track="" tabindex="0" aria-label="34 Live Client Websites Slider">
+            <a id="client-01" href="http://aristocraticelevators.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Aristocratic Elevators" data-type="Client website" aria-label="Visit Aristocratic Elevators (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">01</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Aristocratic Elevators</span>
+                <span class="client-slide-url">aristocraticelevators.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-02" href="https://www.ajandhaafoods.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Ajandhaa Foods" data-type="Client website" aria-label="Visit Ajandhaa Foods (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">02</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Ajandhaa Foods</span>
+                <span class="client-slide-url">ajandhaafoods.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-03" href="https://anneobiotech.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Anneo Biotech" data-type="Client website" aria-label="Visit Anneo Biotech (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">03</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Anneo Biotech</span>
+                <span class="client-slide-url">anneobiotech.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-04" href="https://dosil.in" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Dosil" data-type="Client website" aria-label="Visit Dosil (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">04</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Dosil</span>
+                <span class="client-slide-url">dosil.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-05" href="https://edgestudios.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Edge Studios" data-type="Client website" aria-label="Visit Edge Studios (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">05</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Edge Studios</span>
+                <span class="client-slide-url">edgestudios.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-06" href="https://kadalkitchen.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Kadal Kitchen" data-type="Frontend" aria-label="Visit Kadal Kitchen (Frontend), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">06</span>
+                <span class="client-card-type">Frontend</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Kadal Kitchen</span>
+                <span class="client-slide-url">kadalkitchen.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-07" href="http://srichemicals.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Sri Chemicals" data-type="Client website" aria-label="Visit Sri Chemicals (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">07</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Sri Chemicals</span>
+                <span class="client-slide-url">srichemicals.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-08" href="https://ganeshceramic.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Ganesh Ceramic" data-type="Client website" aria-label="Visit Ganesh Ceramic (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">08</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Ganesh Ceramic</span>
+                <span class="client-slide-url">ganeshceramic.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-09" href="https://www.marinetrans.net.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Marine Trans" data-type="Client website" aria-label="Visit Marine Trans (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">09</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Marine Trans</span>
+                <span class="client-slide-url">marinetrans.net.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-10" href="http://harshaeastern.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Harsha Eastern" data-type="Client website" aria-label="Visit Harsha Eastern (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">10</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Harsha Eastern</span>
+                <span class="client-slide-url">harshaeastern.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-11" href="http://sammarine.co.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="SA Marine" data-type="Client website" aria-label="Visit SA Marine (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">11</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">SA Marine</span>
+                <span class="client-slide-url">sammarine.co.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-12" href="https://salzandhalz.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Salz &amp; Halz" data-type="Client website" aria-label="Visit Salz &amp; Halz (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">12</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Salz &amp; Halz</span>
+                <span class="client-slide-url">salzandhalz.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-13" href="https://hireonaindia.com/frontend" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Hireona India" data-type="Frontend" aria-label="Visit Hireona India (Frontend), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">13</span>
+                <span class="client-card-type">Frontend</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Hireona India</span>
+                <span class="client-slide-url">hireonaindia.com/frontend</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-14" href="https://imageicon.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Image Icon" data-type="Client website" aria-label="Visit Image Icon (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">14</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Image Icon</span>
+                <span class="client-slide-url">imageicon.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-15" href="https://itechsteri.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="iTech Steri" data-type="Client website" aria-label="Visit iTech Steri (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">15</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">iTech Steri</span>
+                <span class="client-slide-url">itechsteri.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-16" href="https://strainsyn.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="StrainSyn" data-type="Client website" aria-label="Visit StrainSyn (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">16</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">StrainSyn</span>
+                <span class="client-slide-url">strainsyn.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-17" href="https://powerexpress.com.sg/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Power Express" data-type="Client website" aria-label="Visit Power Express (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">17</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Power Express</span>
+                <span class="client-slide-url">powerexpress.com.sg</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-18" href="https://quickbasket.sitedemo.pro/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="QuickBasket" data-type="Delivery app" aria-label="Visit QuickBasket (Delivery app), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">18</span>
+                <span class="client-card-type">Delivery app</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">QuickBasket</span>
+                <span class="client-slide-url">quickbasket.sitedemo.pro</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-19" href="https://www.rexcellynk.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Rexcellynk" data-type="Client website" aria-label="Visit Rexcellynk (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">19</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Rexcellynk</span>
+                <span class="client-slide-url">rexcellynk.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-20" href="https://rkvss.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="RKVSS" data-type="Client website" aria-label="Visit RKVSS (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">20</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">RKVSS</span>
+                <span class="client-slide-url">rkvss.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-21" href="https://www.rkgghee.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="RKG Ghee" data-type="Client website" aria-label="Visit RKG Ghee (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">21</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">RKG Ghee</span>
+                <span class="client-slide-url">rkgghee.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-22" href="http://senthilhospital.live/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Senthil Hospital" data-type="Client website" aria-label="Visit Senthil Hospital (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">22</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Senthil Hospital</span>
+                <span class="client-slide-url">senthilhospital.live</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-23" href="http://smartxoft.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="SmartXoft" data-type="Client website" aria-label="Visit SmartXoft (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">23</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">SmartXoft</span>
+                <span class="client-slide-url">smartxoft.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-24" href="http://svairsystem.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="SVAIR System" data-type="Client website" aria-label="Visit SVAIR System (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">24</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">SVAIR System</span>
+                <span class="client-slide-url">svairsystem.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-25" href="http://vimmies.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Vimmies" data-type="Client website" aria-label="Visit Vimmies (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">25</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Vimmies</span>
+                <span class="client-slide-url">vimmies.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-26" href="http://nadiapharmacy.com.my/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Nadia Pharmacy" data-type="Client website" aria-label="Visit Nadia Pharmacy (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">26</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Nadia Pharmacy</span>
+                <span class="client-slide-url">nadiapharmacy.com.my</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-27" href="https://www.mytoptouch.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="MyTopTouch" data-type="Client website" aria-label="Visit MyTopTouch (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">27</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">MyTopTouch</span>
+                <span class="client-slide-url">mytoptouch.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-28" href="http://globalformsengineering.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Global Forms Engineering" data-type="Client website" aria-label="Visit Global Forms Engineering (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">28</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Global Forms Engineering</span>
+                <span class="client-slide-url">globalformsengineering.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-29" href="https://almahaliyah.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Al Mahaliyah" data-type="Client website" aria-label="Visit Al Mahaliyah (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">29</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Al Mahaliyah</span>
+                <span class="client-slide-url">almahaliyah.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-30" href="http://m2thirumanamalai.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="M2 Thirumanamalai" data-type="Client website" aria-label="Visit M2 Thirumanamalai (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">30</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">M2 Thirumanamalai</span>
+                <span class="client-slide-url">m2thirumanamalai.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-31" href="https://sublimestructures.com/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Sublime Structures" data-type="Client website" aria-label="Visit Sublime Structures (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">31</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Sublime Structures</span>
+                <span class="client-slide-url">sublimestructures.com</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-32" href="http://thamaya.in/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Thamaya" data-type="Client website" aria-label="Visit Thamaya (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">32</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Thamaya</span>
+                <span class="client-slide-url">thamaya.in</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-33" href="https://bharatmart.co.ao/" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Bharatmart" data-type="Frontend" aria-label="Visit Bharatmart (Frontend), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">33</span>
+                <span class="client-card-type">Frontend</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Bharatmart</span>
+                <span class="client-slide-url">bharatmart.co.ao</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
+            <a id="client-34" href="https://lajix.com/newwin" target="_blank" rel="noreferrer" class="client-card-link client-slide-card" data-name="Newwin" data-type="Client website" aria-label="Visit Newwin (Client website), opens in a new tab">
+              <div class="client-slide-top">
+                <span class="client-card-index">34</span>
+                <span class="client-card-type">Client website</span>
+              </div>
+              <div class="client-slide-body">
+                <span class="client-card-name">Newwin</span>
+                <span class="client-slide-url">lajix.com/newwin</span>
+              </div>
+              <div class="client-slide-foot">
+                <span>Visit Live Site</span>
+                <span class="client-card-arrow" aria-hidden="true">&nearr;</span>
+              </div>
+            </a>
         </div>
       </div>
     </section>
@@ -2306,13 +2607,13 @@
         <div class="contact-hub-grid">
           
           <!-- Column A: Executive Direct Connection Suite -->
-          <div class="contact-hub-info fade-up">
+          <div class="contact-hub-info">
             <div class="contact-status-pill">
               <span class="pulse-beacon"></span>
               <span>Available for Technical Interviews &amp; Full-Time Roles</span>
             </div>
 
-            <h2 class="display reveal-lines" style="margin-top: 1.25rem;">
+            <h2 class="display" style="margin-top: 1.25rem;">
               <span class="line"><span class="line-in">Let's Build Something</span></span>
               <span class="line"><span class="line-in chrome">Exceptional Together.</span></span>
             </h2>
@@ -2331,7 +2632,7 @@
                   </svg>
                 </div>
                 <div class="channel-details">
-                  <span class="channel-label">Direct WhatsApp · Instant Message</span>
+                  <span class="channel-label">Direct WhatsApp</span>
                   <strong class="channel-val">+91 80565 64031</strong>
                 </div>
                 <span class="channel-arrow">&nearr;</span>
@@ -2346,7 +2647,7 @@
                   </svg>
                 </div>
                 <div class="channel-details">
-                  <span class="channel-label">Direct Inbox · Gmail SMTP Powered</span>
+                  <span class="channel-label">Direct Inbox</span>
                   <strong class="channel-val">hariprasathkandhasamy99@gmail.com</strong>
                 </div>
                 <span class="channel-arrow">&nearr;</span>
@@ -2373,16 +2674,13 @@
           </div>
 
           <!-- Column B: Executive Fast-Track Message Dispatch Card -->
-          <div class="contact-hub-card fade-up">
+          <div class="contact-hub-card">
             <div class="g-panel glass contact-form-glass-panel" data-tilt>
               <div class="contact-form-head">
                 <div>
                   <span class="direct-dispatch-tag"><i></i>Direct Dispatch</span>
                   <h3 class="contact-form-heading">Send a Direct Inquiry</h3>
                 </div>
-                <span class="contact-smtp-tag">
-                  <span class="live-dot-mini"></span> Gmail SMTP Live
-                </span>
               </div>
 
               <form class="g-form contact-ajax-form" id="portfolioContactForm" novalidate>
@@ -2488,15 +2786,15 @@
           </div>
         </div>
 
-        <!-- Col 2: Navigation Pages -->
+        <!-- Col 2: Single-Page Navigation -->
         <div class="footer-nav-col">
-          <h4 class="foot-col-title">Pages</h4>
-          <a href="./index.html">Overview (Home)</a>
-          <a href="./about.html">About Developer</a>
-          <a href="./how-we-work.html">How I Work (5 Steps)</a>
-          <a href="./work.html">Work &amp; Industries (34 Live Builds)</a>
-          <a href="./work.html#sectors">Industries Served (6 Sectors)</a>
-          <a href="./contact.html">Project Scope &amp; Briefing</a>
+          <h4 class="foot-col-title">Sections</h4>
+          <a href="#top">Overview (Home)</a>
+          <a href="#intro">About &amp; Architecture</a>
+          <a href="#resume">Experience (3 Yrs)</a>
+          <a href="#projects">Featured Projects</a>
+          <a href="#all-client-work">34 Live Websites Slider</a>
+          <a href="#contact">Contact &amp; Inquiry</a>
         </div>
 
         <!-- Col 3: Engineering Stack -->
@@ -2603,62 +2901,86 @@
           <a href="https://github.com/prasath0405" target="_blank" rel="noreferrer" class="btn btn-glass glass btn-sm" style="width: 100%; justify-content: center; display: inline-flex;">
             <span>GitHub (prasath0405) &nearr;</span>
           </a>
-          <a href="./contact.html" class="btn btn-glass glass btn-sm" style="width: 100%; justify-content: center; display: inline-flex;">
+          <a href="#contact" class="btn btn-glass glass btn-sm" style="width: 100%; justify-content: center; display: inline-flex;">
             <span>Send Direct Message</span>
           </a>
         </div>
       </div>
     </div>
   </div>
-  </div>
-  </div>
 
 
   <!-- Complete Animation Engine (GSAP, Lenis, ScrollTrigger, Liquid Glass, 3D Tilt) -->
   <script src="./glass/portfolio-animations.js"></script>
 
-  <!-- Mobile menu and Search Filter scripts -->
+  <!-- Mobile menu, Search Filter & Single-Page ScrollSpy scripts -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Mobile Sheet Toggle
+      // Mobile Sheet Toggle (matches .menu-open styles in theme CSS)
       const burger = document.querySelector('.nav-burger');
       const sheet = document.getElementById('sheet');
-      if (burger && sheet) {
-        const toggleMenu = () => {
-          const isOpen = burger.getAttribute('aria-expanded') === 'true';
-          burger.setAttribute('aria-expanded', !isOpen);
-          sheet.setAttribute('aria-hidden', isOpen);
-          if (!isOpen) {
-            sheet.classList.add('open');
-            document.body.style.overflow = 'hidden';
-          } else {
-            sheet.classList.remove('open');
-            document.body.style.overflow = '';
-          }
-        };
+      const closeMenu = () => {
+        if (!burger || !sheet) return;
+        burger.setAttribute('aria-expanded', 'false');
+        sheet.setAttribute('aria-hidden', 'true');
+        document.documentElement.classList.remove('menu-open');
+        document.body.style.overflow = '';
+      };
 
-        burger.addEventListener('click', toggleMenu);
+      if (burger && sheet) {
+        burger.addEventListener('click', () => {
+          const isOpen = burger.getAttribute('aria-expanded') === 'true';
+          burger.setAttribute('aria-expanded', String(!isOpen));
+          sheet.setAttribute('aria-hidden', String(isOpen));
+          document.documentElement.classList.toggle('menu-open', !isOpen);
+          document.body.style.overflow = !isOpen ? 'hidden' : '';
+        });
 
         sheet.querySelectorAll('a').forEach(link => {
-          link.addEventListener('click', () => {
-            burger.setAttribute('aria-expanded', 'false');
-            sheet.setAttribute('aria-hidden', 'true');
-            sheet.classList.remove('open');
-            document.body.style.overflow = '';
-          });
+          link.addEventListener('click', closeMenu);
+        });
+
+        sheet.addEventListener('click', (e) => {
+          if (e.target === sheet) closeMenu();
         });
       }
 
-      // Real-time Search & Category Filtering for 34 Live Verified Projects
+      // Close floating dock popup when clicking internal #contact action
+      const dockPopup = document.getElementById('dockPopup');
+      if (dockPopup) {
+        dockPopup.querySelectorAll('a[href^="#"]').forEach(a => {
+          a.addEventListener('click', () => dockPopup.setAttribute('hidden', ''));
+        });
+      }
+
+      // Single-page active nav link highlighting on scroll
+      const navLinks = [...document.querySelectorAll('.nav-links a[href^="#"]')];
+      const sectionIds = navLinks.map(a => a.getAttribute('href').slice(1)).filter(Boolean);
+      const updateActiveNav = () => {
+        const y = window.scrollY + 140;
+        let currentId = sectionIds[0] || 'top';
+        for (const id of sectionIds) {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= y) currentId = id;
+        }
+        navLinks.forEach(a => {
+          a.classList.toggle('active', a.getAttribute('href') === `#${currentId}`);
+        });
+      };
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      // Real-time Search & Category Filtering for 34 Live Verified Client Slider
       const searchInput = document.getElementById('clientSearchInput');
       const filterBtns = document.querySelectorAll('.filter-btn');
+      const sliderTrack = document.getElementById('clientDirectoryGrid');
       const clientCards = document.querySelectorAll('.client-card-link');
       const countBadge = document.getElementById('clientCountBadge');
 
       let currentQuery = '';
       let currentFilter = 'all';
 
-      function applyClientFilter() {
+      function applyClientFilter(resetScroll = true) {
         let visibleCount = 0;
         const total = clientCards.length;
 
@@ -2676,6 +2998,10 @@
             card.style.display = 'none';
           }
         });
+
+        if (resetScroll && sliderTrack) {
+          sliderTrack.scrollTo({ left: 0, behavior: 'smooth' });
+        }
 
         if (countBadge) {
           countBadge.textContent = `${visibleCount} of ${total} Projects`;
@@ -2697,6 +3023,55 @@
           applyClientFilter();
         });
       });
+
+      // Jump from "34 Live Businesses" marquee item to that specific slide in #all-client-work
+      let highlightTimer = null;
+      function focusClientSlide(targetId) {
+        const targetCard = document.getElementById(targetId);
+        const sectionEl = document.getElementById('all-client-work');
+        if (!targetCard || !sectionEl) return;
+
+        // Ensure all slides are visible if user had filtered/searched
+        if (currentQuery !== '' || currentFilter !== 'all') {
+          currentQuery = '';
+          currentFilter = 'all';
+          if (searchInput) searchInput.value = '';
+          filterBtns.forEach(b => b.classList.toggle('active', b.getAttribute('data-client-filter') === 'all'));
+          applyClientFilter(false);
+        }
+
+        const lenis = window.__glass?.lenis;
+        if (lenis) {
+          lenis.scrollTo(sectionEl, { offset: -24, duration: 1.1 });
+        } else {
+          sectionEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        if (sliderTrack) {
+          const leftOffset = targetCard.offsetLeft - (sliderTrack.clientWidth - targetCard.offsetWidth) / 2;
+          sliderTrack.scrollTo({ left: Math.max(0, leftOffset), behavior: 'smooth' });
+        }
+
+        clientCards.forEach(c => c.classList.remove('is-highlighted'));
+        targetCard.classList.add('is-highlighted');
+        clearTimeout(highlightTimer);
+        highlightTimer = setTimeout(() => targetCard.classList.remove('is-highlighted'), 2600);
+      }
+
+      document.querySelectorAll('[data-client-target]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('data-client-target');
+          if (targetId) {
+            history.replaceState(null, '', `#${targetId}`);
+            focusClientSlide(targetId);
+          }
+        });
+      });
+
+      if (/^#client-\d{2}$/.test(window.location.hash)) {
+        setTimeout(() => focusClientSlide(window.location.hash.slice(1)), 250);
+      }
 
       // Live IST Timezone Clock in Executive Footer
       function updateISTClock() {

@@ -87,8 +87,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #6366f1;
-  box-shadow: 0 0 8px rgba(99, 102, 241, 0.85);
+  background: #ffffff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
   display: inline-block;
   font-style: normal;
 }
@@ -253,9 +253,9 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #6366f1;
+  background: #ffffff;
   display: inline-block;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.95), 0 0 18px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.5);
 }
 
 .form-action-row {
@@ -344,9 +344,9 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6366f1;
+  background: #ffffff;
   display: inline-block;
-  box-shadow: 0 0 10px rgba(99, 102, 241, 0.95), 0 0 18px rgba(99, 102, 241, 0.5);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.95), 0 0 18px rgba(255, 255, 255, 0.5);
 }
 
 .footer-directory-grid {
@@ -467,9 +467,9 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #6366f1;
+  background: #ffffff;
   display: inline-block;
-  box-shadow: 0 0 8px #6366f1;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
 }
 
 .live-clock {
