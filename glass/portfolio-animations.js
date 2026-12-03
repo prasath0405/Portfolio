@@ -343,20 +343,26 @@
       });
 
       if (heroMedia) {
+        gsap.set(heroMedia, { transformOrigin: "50% 50%" });
         heroTimeline.fromTo(
           heroMedia,
           { clipPath: "inset(0vh 0vw 0vh 0vw round 0px)", scale: 1 },
-          { clipPath: "inset(7vh 5vw 0vh 5vw round 44px)", scale: 0.96, ease: "none" },
+          { clipPath: "inset(5vh 4vw 3vh 4vw round 36px)", scale: 0.98, duration: 1, ease: "none" },
           0
         );
       }
 
       if (heroInner) {
-        heroTimeline.to(heroInner, { yPercent: -22, opacity: 0, ease: "none" }, 0);
+        heroTimeline.fromTo(
+          heroInner,
+          { y: 0, opacity: 1 },
+          { y: -36, opacity: 0, duration: 0.5, ease: "power1.out" },
+          0
+        );
       }
 
       if (scrollCue) {
-        heroTimeline.to(scrollCue, { opacity: 0, ease: "none", duration: 0.2 }, 0);
+        heroTimeline.to(scrollCue, { opacity: 0, ease: "none", duration: 0.25 }, 0);
       }
     }
 

@@ -82,6 +82,23 @@
       scroll-padding-top: calc(var(--nav-h) + 24px);
     }
 
+    /* Hero Alignment & Scroll Clipping Fix */
+    .hero {
+      height: auto !important;
+      min-height: max(100svh, 640px);
+      align-content: center;
+    }
+    .hero-inner {
+      width: 100%;
+      margin-inline: auto;
+      padding: clamp(92px, 12vh, 120px) var(--gutter) clamp(76px, 10vh, 100px) !important;
+    }
+    @media (max-width: 760px) {
+      .hero-inner {
+        padding: 96px 22px 84px !important;
+      }
+    }
+
     /* Brand Logo */
     .brand-logo-text {
       font-size: 1.15rem;
