@@ -31,42 +31,48 @@
 
   // Generate canvas displacement map for liquid glass optical refraction
   function createDisplacementMapDataUrl(width, height, radius, bezel) {
-    const canvas = document.createElement("canvas");
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext("2d");
-    const imgData = ctx.createImageData(width, height);
-    const data = imgData.data;
-    const halfW = width / 2;
-    const halfH = height / 2;
+    const scale = Math.min(1, 128 / width, 48 / height);
+    const cw = Math.max(8, Math.round(width * scale));
+    const ch = Math.max(8, Math.round(height * scale));
+    const cr = radius * scale;
+    const cb = Math.max(2, bezel * scale);
 
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
+    const canvas = document.createElement("canvas");
+    canvas.width = cw;
+    canvas.height = ch;
+    const ctx = canvas.getContext("2d");
+    const imgData = ctx.createImageData(cw, ch);
+    const data = imgData.data;
+    const halfW = cw / 2;
+    const halfH = ch / 2;
+
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
         const dx = x + 0.5 - halfW;
         const dy = y + 0.5 - halfH;
-        const ax = Math.abs(dx) - (halfW - radius);
-        const ay = Math.abs(dy) - (halfH - radius);
+        const ax = Math.abs(dx) - (halfW - cr);
+        const ay = Math.abs(dy) - (halfH - cr);
         let dist, nx, ny;
 
         if (ax > 0 && ay > 0) {
           const cornerDist = Math.hypot(ax, ay) || 1;
-          dist = radius - cornerDist;
+          dist = cr - cornerDist;
           nx = (ax / cornerDist) * Math.sign(dx);
           ny = (ay / cornerDist) * Math.sign(dy);
         } else if (ax > ay) {
-          dist = radius - ax;
+          dist = cr - ax;
           nx = Math.sign(dx);
           ny = 0;
         } else {
-          dist = radius - ay;
+          dist = cr - ay;
           nx = 0;
           ny = Math.sign(dy);
         }
 
-        let m = 1 - Math.max(0, dist) / bezel;
+        let m = 1 - Math.max(0, dist) / cb;
         m = Math.min(1, Math.max(0, m));
         const curve = m * m * (3 - 2 * m);
-        const idx = (y * width + x) * 4;
+        const idx = (y * cw + x) * 4;
 
         data[idx] = 128 - nx * curve * 127;     // R channel: horizontal refraction
         data[idx + 1] = 128 - ny * curve * 127; // G channel: vertical refraction
@@ -124,7 +130,8 @@
 
   function initLiquidFilters(root = document) {
     if (!liquidDefs || !resizeObserver) return;
-    $$("[data-liquid]", root).forEach(el => {
+    // Limit heavy SVG feDisplacementMap compositors to desktop chrome shells (.nav-pill & .dock)
+    $$('[data-liquid="pill"], [data-liquid="dock"]', root).forEach(el => {
       applyLiquidFilter(el);
       resizeObserver.observe(el);
     });
@@ -132,8 +139,9 @@
 
   // Set up SVG container for liquid displacement
   function setupLiquidSystem() {
+    const isDesktopFine = matchMedia("(hover: hover) and (pointer: fine)").matches && window.innerWidth > 900;
     const isChromium = (navigator.userAgentData?.brands || []).some(b => /Chromium|Google Chrome|Microsoft Edge|Opera/.test(b.brand)) || /Chrome|Safari/.test(navigator.userAgent);
-    if (isChromium && !matchMedia("(prefers-reduced-transparency: reduce)").matches) {
+    if (isDesktopFine && isChromium && !matchMedia("(prefers-reduced-transparency: reduce)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const svg = document.createElementNS(SVG_NS, "svg");
       svg.setAttribute("width", "0");
       svg.setAttribute("height", "0");
@@ -180,36 +188,48 @@
     setupLiquidSystem();
 
     // 1. Interactive Cursor & Dynamic Light Sheen
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       docEl.classList.add("has-pointer");
       const cursorLight = document.querySelector(".cursor-light");
       let cx = innerWidth / 2, cy = innerHeight / 2, targetX = cx, targetY = cy;
+      let lightRafId = 0;
 
-      window.addEventListener("pointermove", (e) => {
-        targetX = e.clientX;
-        targetY = e.clientY;
-
-        // Dynamic Glass Specular Highlight (updates --mx and --my on hovered glass elements)
-        const targetCard = e.target?.closest?.(".glass, .row, .experience-card, .skill-category-card, .client-card-link, .edu-card");
-        if (targetCard) {
-          const rect = targetCard.getBoundingClientRect();
-          targetCard.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-          targetCard.style.setProperty("--my", `${e.clientY - rect.top}px`);
-        }
-      }, { passive: true });
-
-      // Ambient cursor light smooth lerp
+      // Ambient cursor light smooth lerp (wakes only while moving)
       const updateCursorLight = () => {
-        cx += (targetX - cx) * 0.12;
-        cy += (targetY - cy) * 0.12;
+        cx += (targetX - cx) * 0.14;
+        cy += (targetY - cy) * 0.14;
         if (cursorLight) {
           cursorLight.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
         }
-        if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          requestAnimationFrame(updateCursorLight);
+        if (Math.abs(targetX - cx) > 0.35 || Math.abs(targetY - cy) > 0.35) {
+          lightRafId = requestAnimationFrame(updateCursorLight);
+        } else {
+          cx = targetX;
+          cy = targetY;
+          lightRafId = 0;
         }
       };
-      updateCursorLight();
+
+      let lastSheenTime = 0;
+      window.addEventListener("pointermove", (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+        if (cursorLight && !lightRafId) {
+          lightRafId = requestAnimationFrame(updateCursorLight);
+        }
+
+        // Dynamic Glass Specular Highlight throttled to avoid forced layout on every event
+        const now = performance.now();
+        if (now - lastSheenTime > 32) {
+          lastSheenTime = now;
+          const targetCard = e.target?.closest?.(".glass, .row, .experience-card, .skill-category-card, .client-card-link, .edu-card");
+          if (targetCard) {
+            const rect = targetCard.getBoundingClientRect();
+            targetCard.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+            targetCard.style.setProperty("--my", `${e.clientY - rect.top}px`);
+          }
+        }
+      }, { passive: true });
 
       // Precision Cursor Ring and Dot
       const cursorEl = document.querySelector(".cursor");
@@ -220,6 +240,28 @@
         docEl.classList.add("has-cursor");
         let mx = -100, my = -100, rx = -100, ry = -100;
         let scale = 0.46, isDown = false, isInitialized = false;
+        let ringRafId = 0, currentScale = 0.46;
+
+        const animateCursorRing = () => {
+          rx += (mx - rx) * 0.22;
+          ry += (my - ry) * 0.22;
+          const targetScale = isDown ? 0.84 * scale : scale;
+          currentScale += (targetScale - currentScale) * 0.25;
+          cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${currentScale})`;
+          if (Math.abs(mx - rx) > 0.25 || Math.abs(my - ry) > 0.25 || Math.abs(targetScale - currentScale) > 0.005) {
+            ringRafId = requestAnimationFrame(animateCursorRing);
+          } else {
+            rx = mx;
+            ry = my;
+            currentScale = targetScale;
+            cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${currentScale})`;
+            ringRafId = 0;
+          }
+        };
+
+        const scheduleRing = () => {
+          if (!ringRafId) ringRafId = requestAnimationFrame(animateCursorRing);
+        };
 
         window.addEventListener("pointermove", (e) => {
           if (e.pointerType !== "mouse") return;
@@ -240,22 +282,13 @@
           cursorEl.classList.toggle("media", isMedia);
           cursorEl.classList.toggle("link", isLink);
           scale = isMedia ? 1 : isLink ? 0.72 : 0.46;
+          scheduleRing();
         }, { passive: true });
 
-        window.addEventListener("pointerdown", () => { isDown = true; });
-        window.addEventListener("pointerup", () => { isDown = false; });
+        window.addEventListener("pointerdown", () => { isDown = true; scheduleRing(); }, { passive: true });
+        window.addEventListener("pointerup", () => { isDown = false; scheduleRing(); }, { passive: true });
         document.addEventListener("pointerleave", () => cursorEl.classList.remove("on"));
         window.addEventListener("blur", () => cursorEl.classList.remove("on"));
-
-        const animateCursorRing = () => {
-          const smooth = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 0.2;
-          rx += (mx - rx) * smooth;
-          ry += (my - ry) * smooth;
-          const targetScale = isDown ? 0.84 * scale : scale;
-          cursorRing.style.transform = `translate3d(${rx}px, ${ry}px, 0) scale(${targetScale})`;
-          requestAnimationFrame(animateCursorRing);
-        };
-        animateCursorRing();
       }
     }
 
@@ -347,22 +380,24 @@
         heroTimeline.fromTo(
           heroMedia,
           { clipPath: "inset(0vh 0vw 0vh 0vw round 0px)", scale: 1 },
-          { clipPath: "inset(5vh 4vw 3vh 4vw round 36px)", scale: 0.98, duration: 1, ease: "none" },
+          { clipPath: "inset(4vh 3.5vw 3vh 3.5vw round 32px)", scale: 0.98, duration: 1, ease: "none" },
           0
         );
       }
 
       if (heroInner) {
+        // Settle gently downward & scale in rather than lifting into the fixed navbar
+        gsap.set(heroInner, { transformOrigin: "50% 42%" });
         heroTimeline.fromTo(
           heroInner,
-          { y: 0, opacity: 1 },
-          { y: -36, opacity: 0, duration: 0.5, ease: "power1.out" },
+          { y: 0, scale: 1, opacity: 1 },
+          { y: 18, scale: 0.96, opacity: 0, duration: 0.34, ease: "power1.in" },
           0
         );
       }
 
       if (scrollCue) {
-        heroTimeline.to(scrollCue, { opacity: 0, ease: "none", duration: 0.25 }, 0);
+        heroTimeline.fromTo(scrollCue, { opacity: 1, y: 0 }, { opacity: 0, y: 10, ease: "none", duration: 0.14 }, 0);
       }
     }
 
@@ -475,11 +510,22 @@
       };
 
       updateDimensions();
-      window.addEventListener("resize", updateDimensions);
+      window.addEventListener("resize", updateDimensions, { passive: true });
       document.fonts?.ready.then(updateDimensions);
+
+      let isMarqueeVisible = true;
+      const marqueeContainer = document.querySelector("[data-marquee]");
+      if (marqueeContainer && "IntersectionObserver" in window) {
+        const marqueeObserver = new IntersectionObserver(
+          (entries) => { isMarqueeVisible = entries[0].isIntersecting; },
+          { rootMargin: "200px 0px" }
+        );
+        marqueeObserver.observe(marqueeContainer);
+      }
 
       let targetVelocity = 0;
       gsap.ticker.add((time, delta) => {
+        if (!isMarqueeVisible || document.hidden) return;
         const scrollVel = lenisInstance ? Math.abs(lenisInstance.velocity || 0) : 0;
         targetVelocity += (Math.min(scrollVel, 60) - targetVelocity) * 0.08;
         const speed = (delta / 1000) * (38 + 9 * targetVelocity);
@@ -550,25 +596,39 @@
       if (!animatedSet.has(el)) revealObserver.observe(el);
     });
 
-    // 11. 3D Tilt on Hover ([data-tilt])
-    if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-      $$("[data-tilt]").forEach((card) => {
-        const tiltX = gsap.quickTo(card, "rotationX", { duration: 0.8, ease: "expo.out" });
-        const tiltY = gsap.quickTo(card, "rotationY", { duration: 0.8, ease: "expo.out" });
-        gsap.set(card, { transformPerspective: 1000 });
+    // 11. 3D Tilt on Hover ([data-tilt] - lazily initialized per card on first hover)
+    if (matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      let activeTiltCard = null;
 
-        card.addEventListener("pointermove", (e) => {
-          const rect = card.getBoundingClientRect();
-          const normX = (e.clientX - rect.left) / rect.width - 0.5;
-          const normY = (e.clientY - rect.top) / rect.height - 0.5;
-          tiltX(-10 * normY);
-          tiltY(10 * normX);
-        });
+      document.addEventListener("pointermove", (e) => {
+        const card = e.target?.closest?.("[data-tilt]");
+        if (activeTiltCard && activeTiltCard !== card && activeTiltCard._tilt) {
+          activeTiltCard._tilt.x(0);
+          activeTiltCard._tilt.y(0);
+          activeTiltCard = null;
+        }
+        if (!card) return;
+        activeTiltCard = card;
+        if (!card._tilt) {
+          gsap.set(card, { transformPerspective: 1000 });
+          card._tilt = {
+            x: gsap.quickTo(card, "rotationX", { duration: 0.65, ease: "expo.out" }),
+            y: gsap.quickTo(card, "rotationY", { duration: 0.65, ease: "expo.out" })
+          };
+        }
+        const rect = card.getBoundingClientRect();
+        const normX = (e.clientX - rect.left) / rect.width - 0.5;
+        const normY = (e.clientY - rect.top) / rect.height - 0.5;
+        card._tilt.x(-9 * normY);
+        card._tilt.y(9 * normX);
+      }, { passive: true });
 
-        card.addEventListener("pointerleave", () => {
-          tiltX(0);
-          tiltY(0);
-        });
+      document.addEventListener("pointerleave", () => {
+        if (activeTiltCard && activeTiltCard._tilt) {
+          activeTiltCard._tilt.x(0);
+          activeTiltCard._tilt.y(0);
+          activeTiltCard = null;
+        }
       });
     }
 
@@ -636,9 +696,13 @@
       });
     });
 
-    // 14. Hero Video Autoplay
+    // 14. Hero Video Autoplay (viewport-gated desktop only; keeps poster instant on mobile/Save-Data)
     const heroVid = document.querySelector(".hero-video");
-    if (heroVid && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const allowHeroVideo = heroVid &&
+      window.innerWidth > 760 &&
+      !navigator.connection?.saveData &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (allowHeroVideo) {
       const srcWebm = heroVid.getAttribute("data-src-webm");
       const srcMp4 = heroVid.getAttribute("data-src-mp4");
       if (srcWebm) {
@@ -655,6 +719,21 @@
       }
       heroVid.load();
       heroVid.play().catch(() => {});
+
+      const heroSectionEl = heroVid.closest(".hero");
+      if (heroSectionEl && "IntersectionObserver" in window) {
+        const vidObserver = new IntersectionObserver(
+          (entries) => {
+            if (entries[0].isIntersecting) {
+              heroVid.play().catch(() => {});
+            } else {
+              heroVid.pause();
+            }
+          },
+          { rootMargin: "100px 0px" }
+        );
+        vidObserver.observe(heroSectionEl);
+      }
     }
 
     // 15. Process Step Counter Animation with Right-Side Scroll & Sticky Support
