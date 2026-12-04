@@ -54,7 +54,7 @@
     /* Industries Bento Styles */
     .industries-bento {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
       gap: 1.75rem;
       margin-top: 3.5rem;
     }
@@ -190,7 +190,7 @@
     }
     .client-directory-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
       gap: 1rem;
     }
     .client-card-link {
@@ -298,8 +298,13 @@
       .nav-links a { padding: 5px 7px !important; font-size: 12.2px !important; }
       .btn.btn-sm { padding: 8px 14px !important; font-size: 12.5px !important; }
     }
-    @media (max-width: 1020px) {
-      .nav-links a { padding: 5px 6px !important; font-size: 11.5px !important; }
+    @media (max-width: 1100px) {
+      .nav-links { display: none !important; }
+      .nav-burger { display: flex !important; align-items: center; justify-content: center; }
+      .nav-pill { padding: 0 8px 0 18px !important; }
+    }
+    @media (max-width: 560px) {
+      .nav-side .btn.btn-sm { display: none !important; }
     }
 
   </style>

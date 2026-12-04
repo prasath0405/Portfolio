@@ -832,6 +832,36 @@
   }
 
   function initCoreInteractions() {
+    // 15b. Universal Mobile Navigation Drawer (.nav-burger + #sheet)
+    const burger = document.querySelector(".nav-burger");
+    const sheet = document.getElementById("sheet");
+    if (burger && sheet && !burger.dataset.sheetBound) {
+      burger.dataset.sheetBound = "1";
+      const docEl = document.documentElement;
+      const setMenuOpen = (open) => {
+        docEl.classList.toggle("menu-open", open);
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+        sheet.setAttribute("aria-hidden", open ? "false" : "true");
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+
+      burger.addEventListener("click", () => {
+        setMenuOpen(!docEl.classList.contains("menu-open"));
+      });
+
+      sheet.addEventListener("click", (e) => {
+        if (e.target === sheet || e.target.closest("a")) {
+          setMenuOpen(false);
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && docEl.classList.contains("menu-open")) {
+          setMenuOpen(false);
+        }
+      });
+    }
+
     // 16. Live Chat & WhatsApp Floating Dock
     const docks = document.querySelectorAll(".dock");
     docks.forEach(dock => {
